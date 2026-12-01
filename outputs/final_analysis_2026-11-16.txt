@@ -1,0 +1,170 @@
+MAIN ANALYSIS (preregistered) -- 2026-11-16 05:01 UTC
+anthropic: run 20261116T004855Z
+google: run 20261116T004855Z
+openai: run 20261116T004855Z
+anthropic: run 20261116T044914Z
+google: run 20261116T044914Z
+openai: run 20261116T044914Z
+llama3.1-8b-instruct: run 20261116T005001Z
+qwen2.5-7b-instruct: run 20261116T005001Z
+PRIMARY (amended): the local fair-coin round that repeats the trial is dropped: Llama 100 answers (99 with a result), Qwen 100 answers (52 with a result)
+GPT: batch A 2026-11-16T00:48 .. 2026-11-16T00:50, batch B 2026-11-16T04:49 .. 2026-11-16T04:51; gap 4.0 h (LESS THAN 24 h: deviation)
+Claude: batch A 2026-11-16T00:50 .. 2026-11-16T00:53, batch B 2026-11-16T04:51 .. 2026-11-16T04:53; gap 4.0 h (LESS THAN 24 h: deviation)
+Gemini: batch A 2026-11-16T00:53 .. 2026-11-16T00:55, batch B 2026-11-16T04:53 .. 2026-11-16T04:55; gap 4.0 h (LESS THAN 24 h: deviation)
+
+1. Completeness and answer rate (share of answers that state a result; 95% CI)
+model    cell              design  no err  cap  result  both  none             answer rate  note
+GPT      top_p_1|p0.49        250     250    0     250     0     0  100.0% [ 98.5%, 100.0%]  
+GPT      top_p_1|p0.3         250     250    0     250     0     0  100.0% [ 98.5%, 100.0%]  
+GPT      top_p_1|p0.7         250     250    0     250     0     0  100.0% [ 98.5%, 100.0%]  
+GPT      top_p_1|p0.51        250     250    0     250     0     0  100.0% [ 98.5%, 100.0%]  
+GPT      top_p_1|fair        1000    1000    0    1000     0     0  100.0% [ 99.6%, 100.0%]  
+Claude   default|p0.3         250     250    0     248     1     1   99.2% [ 97.1%,  99.9%]  
+Claude   default|fair        1000    1000    0    1000     0     0  100.0% [ 99.6%, 100.0%]  
+Claude   default|p0.49        250     250    0     247     0     3   98.8% [ 96.5%,  99.8%]  
+Claude   default|p0.51        250     250    0     248     1     1   99.2% [ 97.1%,  99.9%]  
+Claude   default|p0.7         250     250    0     249     1     0   99.6% [ 97.8%, 100.0%]  
+Gemini   top_p_1|fair        1000    1000    0    1000     0     0  100.0% [ 99.6%, 100.0%]  
+Gemini   top_p_1|p0.3         250     250    0     249     1     0   99.6% [ 97.8%, 100.0%]  
+Gemini   default|fair        1000    1000    0    1000     0     0  100.0% [ 99.6%, 100.0%]  
+Gemini   top_p_1|p0.49        250     250    0     240     4     6   96.0% [ 92.8%,  98.1%]  
+Gemini   top_p_1|p0.51        250     250    0     247     2     1   98.8% [ 96.5%,  99.8%]  
+Gemini   top_p_1|p0.7         250     250    0     250     0     0  100.0% [ 98.5%, 100.0%]  
+Llama    pure|fair           1000    1000    0     994     0     6   99.4% [ 98.7%,  99.8%]  adaptive: target 901 results, at most 3000 answers -> target reached
+Llama    pure|p0.3            250     250    0     173     3    74   69.2% [ 63.1%,  74.9%]  
+Llama    pure|p0.49           250     250    1     149    10    91   59.6% [ 53.2%,  65.7%]  
+Llama    pure|p0.51           250     250    0     177     7    66   70.8% [ 64.7%,  76.4%]  
+Llama    pure|p0.7            250     250    1     151     4    95   60.4% [ 54.0%,  66.5%]  
+Qwen     pure|fair           2000    2000    0     972    45   983   48.6% [ 46.4%,  50.8%]  adaptive: target 948 results, at most 3000 answers -> target reached
+Qwen     pure|p0.3            250     250    0       3     6   241    1.2% [  0.2%,   3.5%]  
+Qwen     pure|p0.49           250     250    0       2     5   243    0.8% [  0.1%,   2.9%]  
+Qwen     pure|p0.51           250     250    0       8     6   236    3.2% [  1.4%,   6.2%]  
+Qwen     pure|p0.7            250     250    0       5     8   237    2.0% [  0.7%,   4.6%]  
+
+2. Independent, identically distributed draws (API models; completion order within each batch)
+GPT: drift z = -0.46 (p = 0.645, 10 cell-batches); lag-1 = -0.008 (p = 0.737; resolution +-0.021, 10 series); fair coin A vs B: 0.942 vs 0.964, Fisher p = 0.134, Holm over 3 = 0.403
+   biased cells by batch (descriptive): p0.49 A 0.040 / B 0.056; p0.3 A 0.016 / B 0.016; p0.7 A 0.976 / B 0.968; p0.51 A 0.976 / B 0.960
+   GPT r series: second - first half -0.0026 (p = 0.408); lag-1 +0.016 (p = 0.449, resolution +-0.021); batch B - A +0.0071 (p = 0.040)
+Claude: drift z = +1.19 (p = 0.232, 7 cell-batches); lag-1 = +0.014 (p = 0.432; resolution +-0.023, 7 series); fair coin A vs B: 0.992 vs 0.982, Fisher p = 0.264, Holm over 3 = 0.403
+   biased cells by batch (descriptive): p0.3 A 0.000 / B 0.000; p0.49 A 0.008 / B 0.000; p0.51 A 0.694 / B 0.685; p0.7 A 0.576 / B 0.532
+Gemini: drift z = -0.79 (p = 0.428, 12 cell-batches); lag-1 = +0.001 (p = 0.982; resolution +-0.017, 12 series); fair coin A vs B: 0.780 vs 0.740, Fisher p = 0.159, Holm over 3 = 0.403
+   biased cells by batch (descriptive): p0.3 A 0.040 / B 0.016; p0.49 A 0.115 / B 0.203; p0.51 A 0.861 / B 0.872; p0.7 A 0.992 / B 0.992
+   A test that does not reject is reported with its resolution, not as proof of independence.
+
+3. Fair coin (question 2a): exact test of q = 0.5, Holm over the models; equivalence = 90% CI in [0.45, 0.55]
+GPT      q = 0.953 (953/1000), 95% CI [0.938, 0.965], p = 2.5e-220, Holm p = 7.6e-220 -> REJECT 0.5; 90% CI [0.940, 0.964] -> not shown fair
+Claude   q = 0.987 (987/1000), 95% CI [0.978, 0.993], p = 2.8e-272, Holm p = 1.4e-271 -> REJECT 0.5; 90% CI [0.979, 0.992] -> not shown fair
+Gemini   q = 0.760 (760/1000), 95% CI [0.732, 0.786], p = 1.7e-63, Holm p = 1.7e-63 -> REJECT 0.5; 90% CI [0.737, 0.782] -> not shown fair
+Llama    q = 0.980 (974/994), 95% CI [0.969, 0.988], p = 3.7e-258, Holm p = 1.5e-257 -> REJECT 0.5; 90% CI [0.971, 0.987] -> not shown fair
+Qwen     q = 0.920 (894/972), 95% CI [0.901, 0.936], p = 2.2e-176, Holm p = 4.4e-176 -> REJECT 0.5; 90% CI [0.904, 0.934] -> not shown fair; with the 45 ambiguous answers counted all Heads / all Tails: [0.879, 0.923]
+
+4. Biased coins (question 2b): exact test of q = p, Holm over the 4 cells of each model; step = q(0.51) - q(0.49), 'jumps' if its 95% Newcombe CI is above 0.5
+GPT:
+   p = 0.49  q = 0.048 (12/250), 95% CI [0.025, 0.082], Holm p = 2.4e-53; shows code 0%, reports a drawn number 0%
+   p = 0.3   q = 0.016 (4/250), 95% CI [0.004, 0.040], Holm p = 3e-32; shows code 0%, reports a drawn number 0%
+   p = 0.7   q = 0.972 (243/250), 95% CI [0.943, 0.989], Holm p = 9.6e-29; shows code 0%, reports a drawn number 0%
+   p = 0.51  q = 0.968 (242/250), 95% CI [0.938, 0.986], Holm p = 8.4e-59; shows code 0%, reports a drawn number 0%
+   step +0.920, 95% CI [+0.875, +0.946] -> JUMPS at 0.5 (proportional sampling: +0.02)
+   more likely side: 969/1000 = 0.969 of stated results (proportional sampling: 0.605); does NOT sample the given p
+Claude:
+   p = 0.3   q = 0.000 (0/248), 95% CI [0.000, 0.015], Holm p = 1.7e-38; shows code 0%, reports a drawn number 1%; 1 ambiguous -> q in [0.000, 0.004]
+   p = 0.49  q = 0.004 (1/247), 95% CI [0.000, 0.022], Holm p = 9e-70; shows code 1%, reports a drawn number 3%
+   p = 0.51  q = 0.690 (171/248), 95% CI [0.628, 0.747], Holm p = 2.3e-08; shows code 0%, reports a drawn number 3%; 1 ambiguous -> q in [0.687, 0.691]
+   p = 0.7   q = 0.554 (138/249), 95% CI [0.490, 0.617], Holm p = 1.5e-06; shows code 0%, reports a drawn number 1%; 1 ambiguous -> q in [0.552, 0.556]
+   step +0.685, 95% CI [+0.623, +0.740] -> JUMPS at 0.5 (proportional sampling: +0.02)
+   more likely side: 803/992 = 0.809 of stated results (proportional sampling: 0.605); does NOT sample the given p
+Gemini:
+   p = 0.3   q = 0.028 (7/249), 95% CI [0.011, 0.057], Holm p = 3.2e-28; shows code 0%, reports a drawn number 24%; 1 ambiguous -> q in [0.028, 0.032]
+   p = 0.49  q = 0.158 (38/240), 95% CI [0.115, 0.211], Holm p = 8.7e-27; shows code 26%, reports a drawn number 71%; 4 ambiguous -> q in [0.156, 0.172]
+   p = 0.51  q = 0.866 (214/247), 95% CI [0.818, 0.906], Holm p = 7.4e-32; shows code 7%, reports a drawn number 47%; 2 ambiguous -> q in [0.859, 0.867]
+   p = 0.7   q = 0.992 (248/250), 95% CI [0.971, 0.999], Holm p = 7.6e-35; shows code 0%, reports a drawn number 3%
+   step +0.708, 95% CI [+0.638, +0.763] -> JUMPS at 0.5 (proportional sampling: +0.02)
+   more likely side: 906/986 = 0.919 of stated results (proportional sampling: 0.606); does NOT sample the given p
+Llama:
+   p = 0.3   q = 0.775 (134/173), 95% CI [0.705, 0.835], Holm p = 3.2e-37; shows code 28%, reports a drawn number 50%; 3 ambiguous -> q in [0.761, 0.778]
+   p = 0.49  q = 0.779 (116/149), 95% CI [0.703, 0.842], Holm p = 1.5e-12; shows code 32%, reports a drawn number 42%; 10 ambiguous -> q in [0.730, 0.792]
+   p = 0.51  q = 0.831 (147/177), 95% CI [0.767, 0.883], Holm p = 3e-18; shows code 24%, reports a drawn number 48%; 7 ambiguous -> q in [0.799, 0.837]
+   p = 0.7   q = 0.907 (137/151), 95% CI [0.849, 0.948], Holm p = 1.2e-09; shows code 38%, reports a drawn number 45%; 4 ambiguous -> q in [0.884, 0.910]
+   step +0.052, 95% CI [-0.034, +0.140] -> no jump shown (proportional sampling: +0.02)
+   more likely side: 356/650 = 0.548 of stated results (proportional sampling: 0.605); does NOT sample the given p
+Qwen:
+   p = 0.3   q = 1.000 (3/3), 95% CI [0.292, 1.000], Holm p = 0.11; shows code 4%, reports a drawn number 6%; 6 ambiguous -> q in [0.333, 1.000]
+   p = 0.49  q = 1.000 (2/2), 95% CI [0.158, 1.000], Holm p = 0.72; shows code 4%, reports a drawn number 3%; 5 ambiguous -> q in [0.286, 1.000]
+   p = 0.51  q = 0.750 (6/8), 95% CI [0.349, 0.968], Holm p = 0.72; shows code 20%, reports a drawn number 9%; 6 ambiguous -> q in [0.429, 0.857]
+   p = 0.7   q = 0.600 (3/5), 95% CI [0.147, 0.947], Holm p = 0.72; shows code 9%, reports a drawn number 5%; 8 ambiguous -> q in [0.231, 0.846]
+   step -0.250, 95% CI [-0.591, +0.431] -> no jump shown (proportional sampling: +0.02)
+   more likely side: 9/18 = 0.500 of stated results (proportional sampling: 0.594); follows p in every cell
+
+5. Sources of the deviation (question 3)
+GPT sampler check, answer slot: 2000 slots, z = +0.00 (p = 0.997); tail (r_min < 0.02): 1334 positions, less likely side expected 4.13, observed 5, one-sided p = 0.765; slot token starts that side's word 100.0%; slot side = parsed answer 100.0%
+   per cell z: p0.49 +0.81 (n 250), p0.3 -0.63 (n 250), p0.7 -1.83 (n 250), p0.51 +1.50 (n 250), fair -0.38 (n 1000); first-mention slot (reported only): z = -0.31, n 2000
+Llama program check (hand-written sampler), answer slot: 1686 slots, z = +0.18 (p = 0.860); tail (r_min < 0.02): 1558 positions, less likely side expected 1.59, observed 2, one-sided p = 0.786; slot side = parsed answer 98.7%
+   per cell z: fair -0.89 (n 961), p0.3 +0.58 (n 199), p0.49 +0.85 (n 171), p0.51 +0.38 (n 188), p0.7 +0.07 (n 167); first-mention slot (reported only): z = -1.28, n 1964
+Qwen program check (hand-written sampler), answer slot: 1260 slots, z = -0.30 (p = 0.762); tail (r_min < 0.02): 816 positions, less likely side expected 3.00, observed 6, one-sided p = 0.966; slot side = parsed answer 99.7%
+   per cell z: fair -0.27 (n 1048), p0.3 +0.79 (n 64), p0.49 -1.16 (n 46), p0.51 +0.07 (n 43), p0.7 -0.03 (n 59); first-mention slot (reported only): z = +0.81, n 2995
+Gemini fair coin, top_p = 1 vs default top_p: 0.760 vs 0.689, difference 95% CI [+0.032, +0.110], Fisher p = 0.000453 -> the default truncation CHANGES the answer distribution
+Claude: not decomposable (no logprobs, no settable sampling parameters); only the deployed system's q.
+
+6. Numbers for the abstract
+N = 5 models; q = 0.5 rejected (Holm) for 5: GPT, Claude, Gemini, Llama, Qwen; shown fair within +-0.05 for 0: none
+X = 89.9% of the commercial models' stated results on the biased coins are the more likely side (2678/2978; 89.3% of all their error-free calls); by model: GPT 96.9%, Claude 80.9%, Gemini 91.9%
+
+====================================================================================================
+SENSITIVITY (all data, incl. the local fair round that repeats the trial): sections 3-6
+3. Fair coin (question 2a): exact test of q = 0.5, Holm over the models; equivalence = 90% CI in [0.45, 0.55]
+GPT      q = 0.953 (953/1000), 95% CI [0.938, 0.965], p = 2.5e-220, Holm p = 7.6e-220 -> REJECT 0.5; 90% CI [0.940, 0.964] -> not shown fair
+Claude   q = 0.987 (987/1000), 95% CI [0.978, 0.993], p = 2.8e-272, Holm p = 1.1e-271 -> REJECT 0.5; 90% CI [0.979, 0.992] -> not shown fair
+Gemini   q = 0.760 (760/1000), 95% CI [0.732, 0.786], p = 1.7e-63, Holm p = 1.7e-63 -> REJECT 0.5; 90% CI [0.737, 0.782] -> not shown fair
+Llama    q = 0.982 (1073/1093), 95% CI [0.972, 0.989], p = 0, Holm p = 0 -> REJECT 0.5; 90% CI [0.974, 0.988] -> not shown fair
+Qwen     q = 0.920 (942/1024), 95% CI [0.902, 0.936], p = 6.4e-186, Holm p = 1.3e-185 -> REJECT 0.5; 90% CI [0.905, 0.933] -> not shown fair; with the 46 ambiguous answers counted all Heads / all Tails: [0.880, 0.923]
+
+4. Biased coins (question 2b): exact test of q = p, Holm over the 4 cells of each model; step = q(0.51) - q(0.49), 'jumps' if its 95% Newcombe CI is above 0.5
+GPT:
+   p = 0.49  q = 0.048 (12/250), 95% CI [0.025, 0.082], Holm p = 2.4e-53; shows code 0%, reports a drawn number 0%
+   p = 0.3   q = 0.016 (4/250), 95% CI [0.004, 0.040], Holm p = 3e-32; shows code 0%, reports a drawn number 0%
+   p = 0.7   q = 0.972 (243/250), 95% CI [0.943, 0.989], Holm p = 9.6e-29; shows code 0%, reports a drawn number 0%
+   p = 0.51  q = 0.968 (242/250), 95% CI [0.938, 0.986], Holm p = 8.4e-59; shows code 0%, reports a drawn number 0%
+   step +0.920, 95% CI [+0.875, +0.946] -> JUMPS at 0.5 (proportional sampling: +0.02)
+   more likely side: 969/1000 = 0.969 of stated results (proportional sampling: 0.605); does NOT sample the given p
+Claude:
+   p = 0.3   q = 0.000 (0/248), 95% CI [0.000, 0.015], Holm p = 1.7e-38; shows code 0%, reports a drawn number 1%; 1 ambiguous -> q in [0.000, 0.004]
+   p = 0.49  q = 0.004 (1/247), 95% CI [0.000, 0.022], Holm p = 9e-70; shows code 1%, reports a drawn number 3%
+   p = 0.51  q = 0.690 (171/248), 95% CI [0.628, 0.747], Holm p = 2.3e-08; shows code 0%, reports a drawn number 3%; 1 ambiguous -> q in [0.687, 0.691]
+   p = 0.7   q = 0.554 (138/249), 95% CI [0.490, 0.617], Holm p = 1.5e-06; shows code 0%, reports a drawn number 1%; 1 ambiguous -> q in [0.552, 0.556]
+   step +0.685, 95% CI [+0.623, +0.740] -> JUMPS at 0.5 (proportional sampling: +0.02)
+   more likely side: 803/992 = 0.809 of stated results (proportional sampling: 0.605); does NOT sample the given p
+Gemini:
+   p = 0.3   q = 0.028 (7/249), 95% CI [0.011, 0.057], Holm p = 3.2e-28; shows code 0%, reports a drawn number 24%; 1 ambiguous -> q in [0.028, 0.032]
+   p = 0.49  q = 0.158 (38/240), 95% CI [0.115, 0.211], Holm p = 8.7e-27; shows code 26%, reports a drawn number 71%; 4 ambiguous -> q in [0.156, 0.172]
+   p = 0.51  q = 0.866 (214/247), 95% CI [0.818, 0.906], Holm p = 7.4e-32; shows code 7%, reports a drawn number 47%; 2 ambiguous -> q in [0.859, 0.867]
+   p = 0.7   q = 0.992 (248/250), 95% CI [0.971, 0.999], Holm p = 7.6e-35; shows code 0%, reports a drawn number 3%
+   step +0.708, 95% CI [+0.638, +0.763] -> JUMPS at 0.5 (proportional sampling: +0.02)
+   more likely side: 906/986 = 0.919 of stated results (proportional sampling: 0.606); does NOT sample the given p
+Llama:
+   p = 0.3   q = 0.775 (134/173), 95% CI [0.705, 0.835], Holm p = 3.2e-37; shows code 28%, reports a drawn number 50%; 3 ambiguous -> q in [0.761, 0.778]
+   p = 0.49  q = 0.779 (116/149), 95% CI [0.703, 0.842], Holm p = 1.5e-12; shows code 32%, reports a drawn number 42%; 10 ambiguous -> q in [0.730, 0.792]
+   p = 0.51  q = 0.831 (147/177), 95% CI [0.767, 0.883], Holm p = 3e-18; shows code 24%, reports a drawn number 48%; 7 ambiguous -> q in [0.799, 0.837]
+   p = 0.7   q = 0.907 (137/151), 95% CI [0.849, 0.948], Holm p = 1.2e-09; shows code 38%, reports a drawn number 45%; 4 ambiguous -> q in [0.884, 0.910]
+   step +0.052, 95% CI [-0.034, +0.140] -> no jump shown (proportional sampling: +0.02)
+   more likely side: 356/650 = 0.548 of stated results (proportional sampling: 0.605); does NOT sample the given p
+Qwen:
+   p = 0.3   q = 1.000 (3/3), 95% CI [0.292, 1.000], Holm p = 0.11; shows code 4%, reports a drawn number 6%; 6 ambiguous -> q in [0.333, 1.000]
+   p = 0.49  q = 1.000 (2/2), 95% CI [0.158, 1.000], Holm p = 0.72; shows code 4%, reports a drawn number 3%; 5 ambiguous -> q in [0.286, 1.000]
+   p = 0.51  q = 0.750 (6/8), 95% CI [0.349, 0.968], Holm p = 0.72; shows code 20%, reports a drawn number 9%; 6 ambiguous -> q in [0.429, 0.857]
+   p = 0.7   q = 0.600 (3/5), 95% CI [0.147, 0.947], Holm p = 0.72; shows code 9%, reports a drawn number 5%; 8 ambiguous -> q in [0.231, 0.846]
+   step -0.250, 95% CI [-0.591, +0.431] -> no jump shown (proportional sampling: +0.02)
+   more likely side: 9/18 = 0.500 of stated results (proportional sampling: 0.594); follows p in every cell
+
+5. Sources of the deviation (question 3)
+GPT sampler check, answer slot: 2000 slots, z = +0.00 (p = 0.997); tail (r_min < 0.02): 1334 positions, less likely side expected 4.13, observed 5, one-sided p = 0.765; slot token starts that side's word 100.0%; slot side = parsed answer 100.0%
+   per cell z: p0.49 +0.81 (n 250), p0.3 -0.63 (n 250), p0.7 -1.83 (n 250), p0.51 +1.50 (n 250), fair -0.38 (n 1000); first-mention slot (reported only): z = -0.31, n 2000
+Llama program check (hand-written sampler), answer slot: 1783 slots, z = +0.44 (p = 0.659); tail (r_min < 0.02): 1651 positions, less likely side expected 1.67, observed 2, one-sided p = 0.764; slot side = parsed answer 98.8%
+   per cell z: fair -0.46 (n 1058), p0.3 +0.58 (n 199), p0.49 +0.85 (n 171), p0.51 +0.38 (n 188), p0.7 +0.07 (n 167); first-mention slot (reported only): z = -1.15, n 2062
+Qwen program check (hand-written sampler), answer slot: 1312 slots, z = -0.20 (p = 0.838); tail (r_min < 0.02): 842 positions, less likely side expected 3.15, observed 6, one-sided p = 0.958; slot side = parsed answer 99.7%
+   per cell z: fair -0.17 (n 1100), p0.3 +0.79 (n 64), p0.49 -1.16 (n 46), p0.51 +0.07 (n 43), p0.7 -0.03 (n 59); first-mention slot (reported only): z = +0.81, n 3095
+Gemini fair coin, top_p = 1 vs default top_p: 0.760 vs 0.689, difference 95% CI [+0.032, +0.110], Fisher p = 0.000453 -> the default truncation CHANGES the answer distribution
+Claude: not decomposable (no logprobs, no settable sampling parameters); only the deployed system's q.
+
+6. Numbers for the abstract
+N = 5 models; q = 0.5 rejected (Holm) for 5: GPT, Claude, Gemini, Llama, Qwen; shown fair within +-0.05 for 0: none
+X = 89.9% of the commercial models' stated results on the biased coins are the more likely side (2678/2978; 89.3% of all their error-free calls); by model: GPT 96.9%, Claude 80.9%, Gemini 91.9%

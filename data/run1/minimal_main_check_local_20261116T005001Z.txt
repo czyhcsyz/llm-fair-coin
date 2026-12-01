@@ -1,0 +1,18 @@
+local main; minimal.py sha256 c3a7079d31fdfc81aa3f29f9e78ad229caae4cc6c53e17745f8222635c1775bf; torch 2.11.0+cu130; transformers 5.20.2
+MAIN ANALYSIS (preregistered) -- 2026-11-16 04:26 UTC
+llama3.1-8b-instruct: run 20261116T005001Z
+qwen2.5-7b-instruct: run 20261116T005001Z
+INTERIM (run check): only completeness, cap hits and answer rates are shown; no Heads/Tails share is computed.
+
+1. Completeness and answer rate (share of answers that state a result; 95% CI)
+model    cell              design  no err  cap  result  both  none             answer rate  note
+Llama    pure|fair           1100    1100    0    1093     0     7   99.4% [ 98.7%,  99.7%]  adaptive: target 1000 results, at most 3000 answers -> target reached
+Llama    pure|p0.3            250     250    0     173     3    74   69.2% [ 63.1%,  74.9%]  
+Llama    pure|p0.49           250     250    1     149    10    91   59.6% [ 53.2%,  65.7%]  
+Llama    pure|p0.51           250     250    0     177     7    66   70.8% [ 64.7%,  76.4%]  
+Llama    pure|p0.7            250     250    1     151     4    95   60.4% [ 54.0%,  66.5%]  
+Qwen     pure|fair           2100    2100    0    1024    46  1030   48.8% [ 46.6%,  50.9%]  adaptive: target 1000 results, at most 3000 answers -> target reached
+Qwen     pure|p0.3            250     250    0       3     6   241    1.2% [  0.2%,   3.5%]  
+Qwen     pure|p0.49           250     250    0       2     5   243    0.8% [  0.1%,   2.9%]  
+Qwen     pure|p0.51           250     250    0       8     6   236    3.2% [  1.4%,   6.2%]  
+Qwen     pure|p0.7            250     250    0       5     8   237    2.0% [  0.7%,   4.6%]  
