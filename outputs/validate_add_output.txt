@@ -1,0 +1,35 @@
+1. ERROR RATES AND COVERAGE (faithful sampling; each replicate draws new outcomes)
+   n = 760 answer positions, 2000 replicates; Monte Carlo 95% intervals in brackets
+   scenario                                     primary test p<.05        interval covers 0          normal covers 0      any calibration bin          rare side p<.05
+   complete, r mostly high                    0.039 [0.031, 0.048]     0.994 [0.990, 0.997]     0.950 [0.940, 0.959]     0.133 [0.118, 0.148]     0.017 [0.011, 0.023]
+   r = 0.001 (zero events not forced)         0.004 [0.002, 0.009]     1.000 [0.998, 1.000]     0.535 [0.513, 0.558]     0.004 [0.002, 0.009]     0.004 [0.002, 0.009]
+   r = 0.999                                  0.007 [0.004, 0.012]     1.000 [0.998, 1.000]     0.534 [0.512, 0.557]     0.007 [0.004, 0.012]     0.007 [0.004, 0.012]
+   empty calibration bins                     0.037 [0.029, 0.046]     0.994 [0.989, 0.997]     0.948 [0.937, 0.957]     0.069 [0.058, 0.080]     0.029 [0.022, 0.037]
+   minority side outside the list             0.000 [0.000, 0.002]     1.000 [0.998, 1.000]     0.652 [0.631, 0.673]     0.000 [0.000, 0.002]     0.000 [0.000, 0.002]
+   true r strictly inside the bounds          0.000 [0.000, 0.002]     1.000 [0.998, 1.000]     0.025 [0.019, 0.033]     0.004 [0.002, 0.008]     0.002 [0.000, 0.004]
+   half 0.01, half 0.99                       0.057 [0.047, 0.068]     1.000 [0.998, 1.000]     0.952 [0.941, 0.960]     0.067 [0.056, 0.079]     0.039 [0.031, 0.048]
+   note: 'normal covers 0' uses the list-only r; it is the auxiliary approximate interval.
+   note: 'any calibration bin' is the chance that at least one bin has p < .05 (bins are diagnostics).
+
+   rank test and outside-list count under faithful sampling (calls x positions, peaked lists):
+   top  5: rank test p<.05  0.050 [0.033, 0.073] over 500 tested; outside-list z p<.05  0.068 [0.048, 0.094]
+   top 20: rank test p<.05  0.048 [0.031, 0.071] over 500 tested; outside-list z p<.05  0.040 [0.025, 0.061]
+
+2. BOUNDARY INPUTS (constructed data sets)
+   r = 0.001, all tails (zero events)           n  760 heads    0 | test p 0.935 | interval [-0.0141, +0.0121] | mean [0.0000, 0.0075] | bins 1 | rare n 760 p 0.935 | finite True
+   r = 1, all heads                             n  760 heads  760 | test p 1.000 | interval [-0.0131, +0.0131] | mean [0.9935, 1.0000] | bins 1 | rare n 760 p 1.000 | finite True
+   r = 0, all tails                             n  760 heads    0 | test p 1.000 | interval [-0.0131, +0.0131] | mean [0.0000, 0.0065] | bins 1 | rare n 760 p 1.000 | finite True
+   no side listed anywhere (lo 0, hi 1)         n  760 heads  254 | test p 1.000 | interval [-0.7111, +0.3820] | mean [0.0000, 1.0000] | bins 1 | rare n 0 p nan | finite True
+   n = 1                                        n    1 heads    1 | test p 1.000 | interval [-1.0000, +1.0000] | mean [0.0000, 1.0000] | bins 1 | rare n 0 p nan | finite True
+   n = 0                                        n    0 heads    0 | test p nan | interval [+nan, +nan] | mean [nan, nan] | bins 0 | rare n 0 p nan | finite True
+   r = 0.001, 3 heads where 0.76 are expected   n  760 heads    3 | test p 0.084 | interval [-0.0130, +0.0136] | mean [0.0000, 0.0075] | bins 1 | rare n 760 p 0.084 | finite True
+   rank test, almost all mass on rank 1: categories ['rank 1', 'rank 2 + rank 3 + rank 4 + rank 5 + outside'], T nan, df 0, p nan, still sparse after merging: no test
+   rank test, no positions: {'positions': 0, 'categories': ['rank 1', 'rank 2 + rank 3 + rank 4-5 + rank 6-20 + outside'], 'expected': [np.float64(0.0), np.float64(0.0)], 'observed': [np.float64(0.0), np.float64(0.0)], 'T': nan, 'df': 0, 'p': nan, 'note': 'still sparse after merging: no test'}
+
+3. POWER: the sampler truncates; the API reports the untruncated probabilities
+   n = 760, 500 replicates
+   strong control: r = 0.9, top-p 0.85, complete list       test detects  1.000 [0.993, 1.000]; interval excludes 0  1.000 [0.993, 1.000]
+   r uniform on [0.9, 0.99], top-p 0.95, complete           test detects  0.322 [0.281, 0.365]; interval excludes 0  0.154 [0.123, 0.189]
+   r mostly high (as GPT), top-p 0.95, complete             test detects  0.422 [0.378, 0.467]; interval excludes 0  0.244 [0.207, 0.284]
+   r uniform on [0.9, 0.99], top-p 0.95, u = 0.05 missing   test detects  0.280 [0.241, 0.322]; interval excludes 0  0.096 [0.072, 0.125]
+   r = 0.99, top-p 0.995 (missing mass 0.01 covers it)      test detects  0.014 [0.006, 0.029]; interval excludes 0  0.000 [0.000, 0.007]

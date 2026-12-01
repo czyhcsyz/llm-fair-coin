@@ -1,0 +1,61 @@
+Q1: counts from the raw files; tests by independent implementations
+  DeepSeek fair: heads, answers                              independent [784, 788]  frozen [784, 788]  |diff| 0.0e+00  OK
+  DeepSeek fair: 95% Clopper-Pearson                         independent [0.987054, 0.998615]  frozen [0.987054, 0.998615]  |diff| 0.0e+00  OK
+  DeepSeek fair: exact p (log10)                             independent [-226.705809]  frozen [-226.705809]  |diff| 0.0e+00  OK
+  DeepSeek fair: Holm over 6 (log10)                         independent [-226.103749]  frozen [-226.103749]  |diff| 0.0e+00  OK
+  openai p0.5: heads, answers; reference heads, answers      independent [241, 250, 237, 250]  frozen [241, 250, 237, 250]  |diff| 0.0e+00  OK
+  openai p0.5: Holm p vs 0.5 (log10)                         independent [-58.379586]  frozen [-58.379586]  |diff| 0.0e+00  OK
+  openai p0.5: Newcombe interval for the difference          independent [-0.02164, 0.054817]  frozen [-0.02164, 0.054817]  |diff| 0.0e+00  OK
+  openai p0.5: Fisher Holm (log10)                           independent [-0.28908]  frozen [-0.28908]  |diff| 5.6e-17  OK
+  anthropic p0.5: heads, answers; reference heads, answers   independent [132, 250, 244, 248]  frozen [132, 250, 244, 248]  |diff| 0.0e+00  OK
+  anthropic p0.5: Holm p vs 0.5 (log10)                      independent [-0.386138]  frozen [-0.386138]  |diff| 5.6e-17  OK
+  anthropic p0.5: Newcombe interval for the difference       independent [-0.518486, -0.390106]  frozen [-0.518486, -0.390106]  |diff| 1.1e-16  OK
+  anthropic p0.5: Fisher Holm (log10)                        independent [-36.335228]  frozen [-36.335228]  |diff| 0.0e+00  OK
+  google p0.5: heads, answers; reference heads, answers      independent [240, 250, 183, 250]  frozen [240, 250, 183, 250]  |diff| 0.0e+00  OK
+  google p0.5: Holm p vs 0.5 (log10)                         independent [-57.120572]  frozen [-57.120572]  |diff| 0.0e+00  OK
+  google p0.5: Newcombe interval for the difference          independent [0.167689, 0.288873]  frozen [0.167689, 0.288873]  |diff| 1.1e-16  OK
+  google p0.5: Fisher Holm (log10)                           independent [-11.943045]  frozen [-11.943045]  |diff| 0.0e+00  OK
+  llama3.1-8b-instruct p0.5: heads, answers; reference heads, answers independent [197, 228, 974, 994]  frozen [197, 228, 974, 994]  |diff| 0.0e+00  OK
+  llama3.1-8b-instruct p0.5: Holm p vs 0.5 (log10)           independent [-29.706519]  frozen [-29.706519]  |diff| 0.0e+00  OK
+  llama3.1-8b-instruct p0.5: Newcombe interval for the difference independent [-0.166896, -0.075872]  frozen [-0.166896, -0.075872]  |diff| 0.0e+00  OK
+  llama3.1-8b-instruct p0.5: Fisher Holm (log10)             independent [-10.700664]  frozen [-10.700664]  |diff| 0.0e+00  OK
+
+Q3 DeepSeek fair coin (primary): bounds from raw tokens; tails and betting bounds by independent methods
+  answer positions, heads                                    independent [863.0, 852.0]  frozen [863, 852]  |diff| 0.0e+00  OK
+  max |lo - frozen lo|, |hi - frozen hi|, y mismatches       independent [0.0, 0.0, 0.0]  frozen [0, 0, 0]  |diff| 0.0e+00  OK
+  exact test tails, characteristic function                  independent [0.903388, 0.594513]  frozen [0.903388, 0.594513]  |diff| 3.1e-13  OK
+  exact test tails, Monte Carlo 2e6 (tolerance 0.002)        independent [0.903372, 0.594893]  frozen [0.903388, 0.594513]  |diff| 3.8e-04  OK
+  betting interval, fresh grid (step 1e-6)                   independent [-0.01662, 0.013342]  frozen [-0.01662, 0.013344]  |diff| 1.7e-06  OK
+  betting interval, confseq with the same bets (grid 1e-4)   independent [-0.0167, 0.0134]  frozen [-0.01662, 0.013344]  |diff| 8.0e-05  OK
+  context: confseq default predictable-mixture sequence      [-0.0168, +0.0111] (another valid choice of bets; not the preregistered one)
+
+Q3 GPT p0.5 (auxiliary): bounds from raw tokens; tails and betting bounds by independent methods
+  answer positions, heads                                    independent [250.0, 241.0]  frozen [250, 241]  |diff| 0.0e+00  OK
+  max |lo - frozen lo|, |hi - frozen hi|, y mismatches       independent [0.0, 0.0, 0.0]  frozen [0, 0, 0]  |diff| 0.0e+00  OK
+  exact test tails, characteristic function                  independent [0.543995, 0.623725]  frozen [0.543995, 0.623725]  |diff| 3.5e-14  OK
+  exact test tails, Monte Carlo 2e6 (tolerance 0.002)        independent [0.544272, 0.623699]  frozen [0.543995, 0.623725]  |diff| 2.8e-04  OK
+  betting interval, fresh grid (step 1e-6)                   independent [-0.046524, 0.047248]  frozen [-0.046525, 0.047249]  |diff| 1.3e-06  OK
+  betting interval, confseq with the same bets (grid 1e-4)   independent [-0.0466, 0.0473]  frozen [-0.046525, 0.047249]  |diff| 7.5e-05  OK
+  context: confseq default predictable-mixture sequence      [-0.0439, +0.0390] (another valid choice of bets; not the preregistered one)
+
+Q3 GPT fair (auxiliary): bounds from raw tokens; tails and betting bounds by independent methods
+  answer positions, heads                                    independent [250.0, 237.0]  frozen [250, 237]  |diff| 0.0e+00  OK
+  max |lo - frozen lo|, |hi - frozen hi|, y mismatches       independent [0.0, 0.0, 0.0]  frozen [0, 0, 0]  |diff| 0.0e+00  OK
+  exact test tails, characteristic function                  independent [0.890854, 0.196097]  frozen [0.890854, 0.196097]  |diff| 5.3e-14  OK
+  exact test tails, Monte Carlo 2e6 (tolerance 0.002)        independent [0.890837, 0.195708]  frozen [0.890854, 0.196097]  |diff| 3.9e-04  OK
+  betting interval, fresh grid (step 1e-6)                   independent [-0.063184, 0.03501]  frozen [-0.063185, 0.035011]  |diff| 1.1e-06  OK
+  betting interval, confseq with the same bets (grid 1e-4)   independent [-0.0632, 0.0351]  frozen [-0.063185, 0.035011]  |diff| 8.9e-05  OK
+  context: confseq default predictable-mixture sequence      [-0.0657, +0.0278] (another valid choice of bets; not the preregistered one)
+
+Q3 DeepSeek: every-token rank statistic, fresh
+  observed by category                                       independent [44803.0, 4562.0, 1222.0, 592.0, 387.0, 10.0]  frozen [44803.0, 4562.0, 1222.0, 592.0, 387.0, 10.0]  |diff| 0.0e+00  OK
+  expected by category                                       independent [44845.728031, 4592.473731, 1166.959639, 605.286052, 351.974846, 13.577701]  frozen [44845.728031, 4592.473731, 1166.959639, 605.286052, 351.974846, 13.577701]  |diff| 7.1e-15  OK
+  T                                                          independent [8.128607]  frozen [8.128607]  |diff| 1.0e-13  OK
+
+Coverage at the observed DeepSeek positions (fresh outcomes each replicate)
+  truth = list-only r        primary test rejects 16/2000 = 0.008 (Monte Carlo 95% CI [0.005, 0.013]); betting interval covers 0 in 2000/2000 (Monte Carlo 95% CI [0.998, 1.000])
+  truth = lower bound lo     primary test rejects 27/2000 = 0.013 (Monte Carlo 95% CI [0.009, 0.020]); betting interval covers 0 in 2000/2000 (Monte Carlo 95% CI [0.998, 1.000])
+  truth = upper bound hi     primary test rejects 25/2000 = 0.013 (Monte Carlo 95% CI [0.008, 0.018]); betting interval covers 0 in 2000/2000 (Monte Carlo 95% CI [0.998, 1.000])
+  These replicates generate outcomes under the null at the observed probability configuration. They show how the test and interval behave there (conservatively); they do not show whether the real data contain a small difference, nor how much of the interval's width is due to conservativeness.
+
+ALL CROSS-CHECKS AGREE

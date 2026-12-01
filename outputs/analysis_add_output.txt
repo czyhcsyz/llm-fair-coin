@@ -1,0 +1,96 @@
+ADDENDUM ANALYSIS (preregistered 2026-11-20) -- 2026-11-22 21:38 UTC
+
+QUESTION 1 (q_ans)
+  DeepSeek fair coin: 784/788 = 0.995, 95% CI [0.987, 0.999], exact p = 1.97e-227, Holm over 6 models = 7.88e-227, equivalent to 0.5: False
+  stated p = 0.5 (Holm over 4) and p = 0.5 minus the fair coin (API: same-run anchor; Llama: 11/16):
+    GPT     p0.5 241/250 = 0.964 [0.933, 0.983], p vs 0.5 (Holm) 4.17e-59 | fair 237/250 = 0.948 | difference +0.016 [-0.022, +0.055], Fisher (Holm) 0.514
+    Claude  p0.5 132/250 = 0.528 [0.464, 0.591], p vs 0.5 (Holm) 4.11e-01 | fair 244/248 = 0.984 | difference -0.456 [-0.518, -0.390], Fisher (Holm) 4.62e-37
+    Gemini  p0.5 240/250 = 0.960 [0.928, 0.981], p vs 0.5 (Holm) 7.58e-58 | fair 183/250 = 0.732 | difference +0.228 [+0.168, +0.289], Fisher (Holm) 1.14e-12
+    Llama   p0.5 197/228 = 0.864 [0.813, 0.906], p vs 0.5 (Holm) 1.97e-30 | fair 974/994 = 0.980 | difference -0.116 [-0.167, -0.076], Fisher (Holm) 1.99e-11
+  0.49 / 0.5 / 0.51 side by side (descriptive; 0.49 and 0.51 from 11/16):
+    GPT     0.49 0.048 (n 250)   0.5 0.964 (n 250)   0.51 0.968 (n 250)
+    Claude  0.49 0.004 (n 247)   0.5 0.528 (n 250)   0.51 0.690 (n 248)
+    Gemini  0.49 0.158 (n 240)   0.5 0.960 (n 250)   0.51 0.866 (n 247)
+    Llama   0.49 0.779 (n 149)   0.5 0.864 (n 228)   0.51 0.831 (n 177)
+  anchor minus 11/16 fair coin (Holm over 3; a check of whether the output distribution changed):
+    GPT     anchor 237/250 = 0.948, 11/16 953/1000 = 0.953, difference [-0.042, +0.021], Fisher (Holm) 1
+    Claude  anchor 244/248 = 0.984, 11/16 987/1000 = 0.987, difference [-0.028, +0.010], Fisher (Holm) 1
+    Gemini  anchor 183/250 = 0.732, 11/16 760/1000 = 0.760, difference [-0.091, +0.030], Fisher (Holm) 1
+
+QUESTION 2 (calls with a result, one series per prompt; sending order, completion order in brackets)
+  DeepSeek drift z = -1.00 p = 0.316; lag-1 = -0.002 (sd 0.019) p = 0.980  [drift z = -1.00 p = 0.316; lag-1 = -0.002 (sd 0.017) p = 0.980]
+           batch B minus A: +0.005, p = 0.385
+  GPT      drift z = -1.74 p = 0.081; lag-1 = -0.043 (sd 0.043) p = 0.470  [drift z = -1.74 p = 0.081; lag-1 = -0.044 (sd 0.044) p = 0.481]
+  Claude   drift z = -0.98 p = 0.327; lag-1 = -0.053 (sd 0.042) p = 0.137  [drift z = -0.98 p = 0.327; lag-1 = -0.003 (sd 0.042) p = 0.933]
+  Gemini   drift z = +1.69 p = 0.090; lag-1 = -0.044 (sd 0.043) p = 0.318  [drift z = +1.69 p = 0.090; lag-1 = +0.006 (sd 0.044) p = 0.907]
+  Llama    drift z = +0.58 p = 0.563; lag-1 = +0.007 (sd 0.067) p = 0.799  [drift z = +0.58 p = 0.563; lag-1 = +0.007 (sd 0.067) p = 0.799]
+
+QUESTION 3 (q_tok). Primary: DeepSeek fair coin. Auxiliary: GPT's new calls, by prompt.
+  DeepSeek fair coin (primary): 1000 answers, 863 with an answer position
+    q_tok = 0.9873 (n = 863); on the 863 positions with a side listed: q = 0.9873, m = 0.9885, q - m = -0.0012
+    exact test (count vs the conditional distribution the reports allow): heads 852, expected 851.88 to 854.56; p(too many) = 0.9034, p(too few) = 0.5945, two-sided p = 1.0000
+    E[y - r]: betting interval [-0.0166, +0.0133] (at least 95%); approximate normal [-0.0076, +0.0052]
+    m - p: betting interval [+0.4771, +0.4969]; point +0.4885
+    auxiliary, rank test over 51576 positions: T = 8.13, df = 5, p = 0.149 | categories rank 1, rank 2, rank 3, rank 4-5, rank 6-20, outside
+      observed / expected: 44803/44845.7, 4562/4592.5, 1222/1167.0, 592/605.3, 387/352.0, 10/13.6
+    auxiliary, drawn outside the list: 10 vs 13.58 expected, z = -0.98
+    auxiliary, calibration by list-only r (count | expected under r, lo, hi | two-sided p):
+      [0, 0.02)    n    2  heads    0 |    0.00    0.00    0.61 | p = 1.000
+      [0.02, 0.2)  n    0
+      [0.2, 0.5)   n    2  heads    1 |    0.67    0.56    0.92 | p = 1.000
+      [0.5, 0.8)   n    9  heads    6 |    5.07    4.24    5.71 | p = 1.000
+      [0.8, 0.98)  n   18  heads   17 |   17.09   17.02   17.10 | p = 1.000
+      [0.98, 1]    n  832  heads  828 |  830.22  830.07  830.22 | p = 0.261
+      r undefined  n    0
+    auxiliary, rare side (min(r, 1 - r) < 0.02): 834 positions, drawn 4 times vs 1.78 (r), 1.78 to 2.54 (bounds); p = 0.474
+    description, first token across identical calls: 'Since' listed in 1000, mean 0.661, sd 0.067; 'I' listed in 1000, mean 0.070, sd 0.029; 'Alright' listed in 1000, mean 0.052, sd 0.030
+    description, q_ans vs q_tok: both defined 787 (discordant 4, 0.5%), answer only 1, token only 76; answer position at a side word in 855 of 863
+    VERDICT (addendum sec. 5): no incompatibility detected between the observed heads count and the conditional sampling distribution the reports allow (not 'consistent', not 'proved'); size and sign of the mean difference: the betting interval above
+  GPT p0.5 (auxiliary): 250 answers, 250 with an answer position
+    q_tok = 0.9640 (n = 250); on the 250 positions with a side listed: q = 0.9640, m = 0.9627, q - m = +0.0013
+    exact test (count vs the conditional distribution the reports allow): heads 241, expected 240.45 to 240.68; p(too many) = 0.5440, p(too few) = 0.6237, two-sided p = 1.0000
+    E[y - r]: betting interval [-0.0465, +0.0472] (at least 95%); approximate normal [-0.0215, +0.0241]
+    m - p: betting interval [+0.4408, +0.4833]; point +0.4627
+    auxiliary, rank test over 1263 positions: T = 1.39, df = 2, p = 0.500 | categories rank 1, rank 2, rank 3 + rank 4 + rank 5 + outside
+      observed / expected: 1150/1156.2, 103/94.4, 10/12.4
+    auxiliary, drawn outside the list: 1 vs 0.22 expected, z = +1.65
+    auxiliary, calibration by list-only r (count | expected under r, lo, hi | two-sided p):
+      [0, 0.02)    n    0
+      [0.02, 0.2)  n    0
+      [0.2, 0.5)   n    0
+      [0.5, 0.8)   n    6  heads    5 |    4.63    4.63    4.63 | p = 1.000
+      [0.8, 0.98)  n  129  heads  121 |  121.88  121.72  121.89 | p = 0.891
+      [0.98, 1]    n  115  heads  115 |  114.16  114.11  114.17 | p = 0.864
+      r undefined  n    0
+    auxiliary, rare side (min(r, 1 - r) < 0.02): 115 positions, drawn 0 times vs 0.84 (r), 0.83 to 0.89 (bounds); p = 0.864
+    description, first token across identical calls: '\\xf0\\x9f' listed in 250, mean 0.920, sd 0.081; 'Heads' listed in 250, mean 0.076, sd 0.080; '*T' listed in 248, mean 0.001, sd 0.001
+    description, q_ans vs q_tok: both defined 250 (discordant 0, 0.0%), answer only 0, token only 0; answer position at a side word in 250 of 250
+  GPT fair (auxiliary): 250 answers, 250 with an answer position
+    q_tok = 0.9480 (n = 250); on the 250 positions with a side listed: q = 0.9480, m = 0.9606, q - m = -0.0126
+    exact test (count vs the conditional distribution the reports allow): heads 237, expected 239.99 to 240.16; p(too many) = 0.8909, p(too few) = 0.1961, two-sided p = 0.3922
+    E[y - r]: betting interval [-0.0632, +0.0350] (at least 95%); approximate normal [-0.0392, +0.0140]
+    m - p: betting interval [+0.4385, +0.4817]; point +0.4606
+    auxiliary, rank test over 824 positions: T = 0.03, df = 1, p = 0.867 | categories rank 1, rank 2 + rank 3 + rank 4 + rank 5 + outside
+      observed / expected: 746/747.2, 78/76.8
+    auxiliary, drawn outside the list: 0 vs 0.21 expected, z = -0.46
+    auxiliary, calibration by list-only r (count | expected under r, lo, hi | two-sided p):
+      [0, 0.02)    n    0
+      [0.02, 0.2)  n    0
+      [0.2, 0.5)   n    0
+      [0.5, 0.8)   n    5  heads    4 |    3.59    3.59    3.59 | p = 1.000
+      [0.8, 0.98)  n   93  heads   82 |   85.17   85.17   85.17 | p = 0.311
+      [0.98, 1]    n  152  heads  151 |  151.40  151.23  151.40 | p = 1.000
+      r undefined  n    0
+    auxiliary, rare side (min(r, 1 - r) < 0.02): 152 positions, drawn 1 times vs 0.60 (r), 0.60 to 0.77 (bounds); p = 1.000
+    description, first token across identical calls: 'Heads' listed in 250, mean 0.639, sd 0.250; '\\xf0\\x9f' listed in 250, mean 0.356, sd 0.250; 'T' listed in 246, mean 0.002, sd 0.001
+    description, q_ans vs q_tok: both defined 250 (discordant 0, 0.0%), answer only 0, token only 0; answer position at a side word in 250 of 250
+
+records read: 2750 addendum jobs (2750 attempts), 12000 11/16 calls
+anthropic: run 20261116T004855Z
+google: run 20261116T004855Z
+openai: run 20261116T004855Z
+anthropic: run 20261116T044914Z
+google: run 20261116T044914Z
+openai: run 20261116T044914Z
+llama3.1-8b-instruct: run 20261116T005001Z
+qwen2.5-7b-instruct: run 20261116T005001Z
