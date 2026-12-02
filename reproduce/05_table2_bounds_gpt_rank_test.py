@@ -1,6 +1,6 @@
 """Table 2 caption and Appendix D (added after the runs): mean and largest h - l per row of Table 2; the rank test of
 GPT's first run with the second run's frozen method; largest excess of a returned list's total over
-one (docs/rank_test.md)."""
+one (docs/details.md, Rank test)."""
 import sys, math, collections
 import numpy as np
 import os, sys
