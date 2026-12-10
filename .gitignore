@@ -1,2 +1,7 @@
 __pycache__/
-outputs/reproduced/
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+llm-toss-coin_*.jsonl

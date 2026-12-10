@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use llm-toss-coin, please cite the paper as below."
+type: software
+title: "llm-toss-coin: does a language model toss the coin you ask for?"
+authors:
+  - family-names: Huang
+    given-names: Zhu
+  - family-names: Di
+    given-names: Yanming
+version: 0.1.0
+date-released: 2026-12-09
+license: MIT
+repository-code: "https://github.com/czyhcsyz/llm-fair-coin"
+preferred-citation:
+  type: article
+  title: "Can a Language Model Toss a Fair Coin?"
+  authors:
+    - family-names: Huang
+      given-names: Zhu
+    - family-names: Di
+      given-names: Yanming
+  year: 2026
