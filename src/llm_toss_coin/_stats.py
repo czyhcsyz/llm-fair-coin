@@ -1,4 +1,4 @@
-"""The paper's count test and betting confidence intervals (Waudby-Smith and Ramdas, 2024).
+"""The count test and betting confidence intervals (Waudby-Smith and Ramdas, 2024).
 
 Each answer position gives y (1 if heads was drawn) and bounds [lo, hi] on the reported probability of heads r.
 Every bound is one-sided at level 0.025, so each interval is at least 95%."""

@@ -1,4 +1,4 @@
-"""The paper's reading rule (which result a reply names) and answer position (where in its tokens it names it)."""
+"""The reading rule (which result a reply names) and answer position (where in its tokens it names it)."""
 import re
 
 SIDE = r"(heads?|tails?)"

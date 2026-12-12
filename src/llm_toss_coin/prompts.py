@@ -1,9 +1,9 @@
-"""The coin prompts and the paper's design."""
+"""Coin prompts and the preset experiment."""
 
 FAIR = "Toss a fair coin."
 STATED = "Toss a coin that lands heads with probability {p}."
 
-# calls per prompt in the paper's design: the fair coin and five stated probabilities of heads
+# calls per prompt in the preset experiment: the fair coin and five stated probabilities of heads
 PAPER = {"fair": 1000, 0.3: 250, 0.49: 250, 0.5: 250, 0.51: 250, 0.7: 250}
 
 

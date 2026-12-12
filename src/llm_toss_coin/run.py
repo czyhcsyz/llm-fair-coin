@@ -40,7 +40,7 @@ def run(model, targets="fair", n=None, *, base_url=None, api_key=None, label=Non
     """Toss the coin with a model and save every call to a JSONL file; returns the file's path.
 
     targets: 'fair', a probability of heads, a list of these, or a dict giving the number of calls for each
-    (llm_toss_coin.PAPER is the paper's design). n: calls per prompt (default 250, or the dict's numbers). Calls are
+    (llm_toss_coin.PAPER is the preset experiment). n: calls per prompt (default 250, or the dict's numbers). Calls are
     sent in a random order (seed). temperature or top_p None leaves it to the API. label names the setting in the
     table. If `out` exists, the new calls are added to it: calls it already holds with the same model, endpoint,
     system prompt, request parameters and prompt count towards n, and calls that failed are made again."""

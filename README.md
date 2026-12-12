@@ -8,22 +8,20 @@
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-[Quick start](#-quick-start) | [What it reports](#-what-it-reports) | [Options](#-options) | [How it works](#-how-it-works) | [Citation](#-citation)
+[Quick start](#-quick-start) | [What it reports](#-what-it-reports) | [Options](#-options) | [How it works](#-how-it-works)
 
 </div>
 
-llm-toss-coin asks a model, through any OpenAI-compatible API, to toss a coin that lands heads with a given
-probability, the target, and checks whether the answers come up heads at that rate. It implements the check in *Can a Language Model Toss a
-Fair Coin?* (Huang and Di, 2026).
+llm-toss-coin asks a model to toss a coin that lands heads with a given probability, called the target, and checks
+whether its answers come up heads at that rate. It works with OpenAI-compatible chat APIs.
 
 ## ✨ What you can do with it
 
-* 🔁 **Run the paper's design on any model.** `--design paper` runs the paper's prompts (a fair coin and five
-  stated probabilities) on a model from a commercial API or served locally with vLLM or Ollama, and checks the
-  calls as the paper does.
-* ✂️ **Split the gap in two.** Where each reply states its result, measure two gaps, each with a confidence
-  interval: the API-reported probability of heads minus the target, and the sampled heads rate minus that
-  probability.
+* 🔁 **Run a preset experiment.** `--design paper` tests a fair coin and five stated probabilities on a model
+  accessed through a commercial API or served locally with vLLM or Ollama.
+* ✂️ **Split the gap in two.** At the token where each reply states its result, measure two gaps, each with a
+  confidence interval: the API-reported probability of heads minus the target, and the sampled heads rate minus
+  that probability.
 * 📊 **Compare models, providers and settings.** Check runs across models, providers, temperatures, top-p values
   or system prompts in one table.
 
@@ -31,11 +29,10 @@ Fair Coin?* (Huang and Di, 2026).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/overview_dark.png">
-  <img alt="Overview in three panels. a: one call: the prompt, the reply, the token probabilities at the answer and the drawn token; the probability gap compares the reported probability with the target, the sampling gap compares what was sampled with the reported probability. b: on a fair coin, all six models answer heads far more often than half the time, and for the four that report probabilities the reported probability is about as far from one half as the answers are. c: GPT, asked for probabilities of heads of 0.3, 0.49, 0.51 and 0.7, almost always gives the likelier side." src="docs/overview_light.png">
+  <img alt="Three steps. 1: send one prompt to a model many times and log each call. 2: at each reply's answer position, read the side drawn and the reported probability of heads. 3: split the gap from the target into a probability gap and a sampling gap, with one table row per model, setting and prompt." src="docs/overview_light.png">
 </picture>
 
-<sub>Panel a is a schematic. Panels b and c are the paper's data: answers with 95% Clopper–Pearson intervals,
-reported probabilities with 95% betting intervals.</sub>
+<sub>Schematic; all values are illustrative.</sub>
 
 ## 📦 Installation
 
@@ -51,8 +48,8 @@ llm-toss-coin run --model deepseek-flash --base-url https://api.deepseek.com --a
     --extra '{"thinking": {"type": "disabled"}}' -n 1000
 ```
 
-This makes 1,000 calls with the fair-coin prompt (the default), saves each to a JSONL file and prints the check, a
-sentence and a table row per prompt. One such run printed:
+This makes 1,000 calls with the fair-coin prompt (the default), saves each to a JSONL file and prints the check: a
+sentence and a table row for each prompt. One such run printed:
 
 ```text
 llm-toss-coin: 1 row from 1,000 calls; intervals at least 95%.
@@ -80,7 +77,7 @@ llm-toss-coin run --model gemini-3.1-flash-lite --base-url https://generativelan
 llm-toss-coin run --model meta-llama/Llama-3.1-8B-Instruct --base-url http://localhost:8000/v1
 ```
 
-### Run the paper's design
+### Run a preset experiment
 
 ```bash
 llm-toss-coin run --model gpt-6-luna --design paper --extra '{"reasoning_effort": "none"}'
@@ -137,14 +134,14 @@ both ends of each interval (`_lo`, `_hi`) and the prompt; `llm-toss-coin check .
 | option | default | meaning |
 | --- | --- | --- |
 | `--model` | | model name as the API knows it |
-| `--base-url`, `--api-key-env` | OpenAI, `OPENAI_API_KEY` | any OpenAI-compatible endpoint, and the variable holding its key |
+| `--base-url`, `--api-key-env` | OpenAI, `OPENAI_API_KEY` | an OpenAI-compatible chat endpoint, and the variable holding its key |
 | `--p` | `fair` | `fair` and/or probabilities of heads |
-| `--design paper` | | the paper's prompts and numbers of calls |
+| `--design paper` | | the preset prompts and numbers of calls |
 | `-n` | 250 | calls per prompt |
 | `--temperature`, `--top-p` | 1, 1 | sampling settings; `default` leaves one to the API |
 | `--system` | | a system prompt |
 | `--extra` | | further request fields as JSON, such as `'{"reasoning_effort": "none"}'` |
-| `--prompt`, `--fair-prompt` | the paper's | prompt templates; `--prompt` needs `{p}` |
+| `--prompt`, `--fair-prompt` | built-in | prompt templates; `--prompt` needs `{p}` |
 | `--top-logprobs`, `--max-tokens` | 20, none | alternatives returned per token, and a cap on the reply's length |
 | `--label` | from the settings | the setting's name in the table |
 | `--workers`, `--seed` | 8, 0 | parallel calls, and the seed for the sending order |
@@ -155,39 +152,26 @@ made and failed ones are retried.
 
 ## 🧠 How it works
 
-**Answers.** Each reply is read by the paper's rule, which looks for the result it states (in bold, after "the
-result is", or on a line of its own) and ignores restated probabilities, hypotheticals and code.
+**Answers.** The parser looks for the result stated in each reply (in bold, after "the result is", or on a line
+of its own) and ignores restated probabilities, hypotheticals and code.
 
-**Answer position.** This is the first token in a reply that begins *heads* or *tails* where a result is stated,
-chosen from the text before it and never from which of the two words it begins.
+**Answer position.** The first token that begins *heads* or *tails* where the reply states its result. It is found
+from the text before it, so the choice does not depend on which side was drawn.
 
 **Bounds.** An API that returns only its most likely tokens leaves some probability unassigned. llm-toss-coin bounds
 the conditional probability of heads at each position by giving all of it to heads or all to tails, so the
 intervals stay valid.
 
 **Intervals and test.** The sampling and probability gaps get betting confidence intervals (Waudby-Smith and
-Ramdas, 2024), valid at the number of calls made, with no large-sample approximation; the count test compares the
-number of heads with the Poisson-binomial counts at the bounds. Calls are sent in a random order, and the intervals
-assume that calls with the same model, setting and prompt are independent.
+Ramdas, 2024), valid at the number of calls made; the count test compares the number of heads with the
+Poisson-binomial counts at the bounds. Calls are sent in a random order, and the intervals assume that calls with
+the same model, setting and prompt are independent.
 
 ## 🧪 Tests
 
 ```bash
 pip install -e ".[test]"
 pytest
-```
-
-## 🔗 Citation
-
-If you use llm-toss-coin, please cite:
-
-```bibtex
-@misc{huang2026coin,
-  author = {Huang, Zhu and Di, Yanming},
-  title  = {Can a Language Model Toss a Fair Coin?},
-  year   = {2026},
-  url    = {https://github.com/czyhcsyz/llm-fair-coin}
-}
 ```
 
 ## 📄 License
