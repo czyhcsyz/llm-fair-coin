@@ -6,7 +6,7 @@ import sys
 
 from . import __version__
 from .check import check
-from .prompts import FAIR, PAPER, STATED
+from .prompts import FAIR, PRESET, STATED
 from .run import run
 
 
@@ -36,10 +36,10 @@ def main(argv=None):
     r.add_argument("--api-key-env", default="OPENAI_API_KEY",
                    help="environment variable holding the API key (default: OPENAI_API_KEY)")
     g = r.add_mutually_exclusive_group()
-    g.add_argument("--design", choices=["paper"], help="preset prompts and numbers of calls")
+    g.add_argument("--design", choices=["preset"], help="preset prompts and numbers of calls")
     g.add_argument("--p", nargs="+", type=target, default=["fair"], metavar="P",
                    help="'fair' and/or probabilities of heads (default: fair)")
-    r.add_argument("-n", type=int, help="calls per prompt (default: 250; with --design paper, preset counts)")
+    r.add_argument("-n", type=int, help="calls per prompt (default: 250; with --design preset, preset counts)")
     r.add_argument("--label", help="name of this setting in the table (default: made from the settings)")
     r.add_argument("--temperature", type=number, default=1.0, help="a number, or 'default' for the API's (default: 1)")
     r.add_argument("--top-p", type=number, default=1.0, help="a number, or 'default' for the API's (default: 1)")
@@ -63,7 +63,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         if a.cmd == "run":
-            path = run(a.model, PAPER if a.design else a.p, a.n, base_url=a.base_url,
+            path = run(a.model, PRESET if a.design else a.p, a.n, base_url=a.base_url,
                        api_key=os.environ.get(a.api_key_env), label=a.label, temperature=a.temperature,
                        top_p=a.top_p, top_logprobs=a.top_logprobs, max_tokens=a.max_tokens, system=a.system,
                        extra=a.extra, prompt=a.prompt, fair_prompt=a.fair_prompt, workers=a.workers, seed=a.seed,

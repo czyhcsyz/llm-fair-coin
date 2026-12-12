@@ -17,7 +17,7 @@ whether its answers come up heads at that rate. It works with OpenAI-compatible 
 
 ## ✨ What you can do with it
 
-* 🔁 **Run a preset experiment.** `--design paper` tests a fair coin and five stated probabilities on a model
+* 🔁 **Run a preset experiment.** `--design preset` tests a fair coin and five stated probabilities on a model
   accessed through a commercial API or served locally with vLLM or Ollama.
 * ✂️ **Split the gap in two.** At the token where each reply states its result, measure two gaps, each with a
   confidence interval: the API-reported probability of heads minus the target, and the sampled heads rate minus
@@ -80,7 +80,7 @@ llm-toss-coin run --model meta-llama/Llama-3.1-8B-Instruct --base-url http://loc
 ### Run a preset experiment
 
 ```bash
-llm-toss-coin run --model gpt-6-luna --design paper --extra '{"reasoning_effort": "none"}'
+llm-toss-coin run --model gpt-6-luna --design preset --extra '{"reasoning_effort": "none"}'
 ```
 
 2,250 calls: 1,000 for the fair coin and 250 for each stated probability (0.3, 0.49, 0.5, 0.51, 0.7).
@@ -102,7 +102,7 @@ several.
 ```python
 import llm_toss_coin as L
 
-path = L.run("gpt-6-luna", ["fair", 0.3], n=200)   # or L.run("gpt-6-luna", L.PAPER)
+path = L.run("gpt-6-luna", ["fair", 0.3], n=200)   # or L.run("gpt-6-luna", L.PRESET)
 report = L.check(path)                             # or several files, or a list of records
 print(report.summary)
 report.table                                       # one row per model, setting and prompt
@@ -129,14 +129,14 @@ both ends of each interval (`_lo`, `_hi`) and the prompt; `llm-toss-coin check .
 ## 🔧 Options
 
 `llm-toss-coin run` takes the options below; `llm_toss_coin.run` takes the same as arguments (`targets` for `--p`,
-`llm_toss_coin.PAPER` for `--design paper`, `api_key` for the key itself, `out` for `-o`).
+`llm_toss_coin.PRESET` for `--design preset`, `api_key` for the key itself, `out` for `-o`).
 
 | option | default | meaning |
 | --- | --- | --- |
 | `--model` | | model name as the API knows it |
 | `--base-url`, `--api-key-env` | OpenAI, `OPENAI_API_KEY` | an OpenAI-compatible chat endpoint, and the variable holding its key |
 | `--p` | `fair` | `fair` and/or probabilities of heads |
-| `--design paper` | | the preset prompts and numbers of calls |
+| `--design preset` | | the preset prompts and numbers of calls |
 | `-n` | 250 | calls per prompt |
 | `--temperature`, `--top-p` | 1, 1 | sampling settings; `default` leaves one to the API |
 | `--system` | | a system prompt |

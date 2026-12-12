@@ -45,9 +45,14 @@ def test_run_and_check(tmp_path):
     assert fair.probability_gap_lo > 0                                 # and that probability is above 0.5
 
 
-def test_paper_design(tmp_path):
+@pytest.mark.parametrize("via_cli", [False, True])
+def test_preset_design(tmp_path, monkeypatch, via_cli):
     out = tmp_path / "calls.jsonl"
-    L.run("fake", L.PAPER, n=4, out=str(out), client=FakeAPI(), progress=False)
+    if via_cli:
+        monkeypatch.setattr("openai.OpenAI", lambda **kwargs: FakeAPI())
+        assert main(["run", "--model", "fake", "--design", "preset", "-n", "4", "-o", str(out)]) == 0
+    else:
+        L.run("fake", L.PRESET, n=4, out=str(out), client=FakeAPI(), progress=False)
     recs = L.read(str(out))
     assert len(recs) == 24
     assert {"Toss a fair coin.", "Toss a coin that lands heads with probability 0.49."} <= {r["prompt"] for r in recs}
